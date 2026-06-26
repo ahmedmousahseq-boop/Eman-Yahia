@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Eman Yahia | Connect</title>
+  <!-- Font Awesome 6 for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9f3e8 0%, #f3e7d9 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    /* subtle elegant card container */
+    .linktree-card {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 250, 245, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: #fffef9;
+      border-radius: 2.5rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.08), 0 10px 25px rgba(120, 80, 50, 0.12);
+      padding: 2.2rem 1.8rem 2.5rem;
+      text-align: center;
+      border: 1px solid rgba(210, 180, 140, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    /* profile image area */
+    .profile-avatar {
+      width: 110px;
+      height: 110px;
+      background: #d9c5ad;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #c7a17b, #b08968);
+      box-shadow: 0 12px 22px rgba(140, 100, 70, 0.25);
+      border: 3px solid #fae5d3;
+    }
+
+    .profile-avatar i {
+      font-size: 3.8rem;
+      color: #fef7e9;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #4a3724;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.2rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #8b7355;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .subtitle i {
+      font-size: 0.8rem;
+      color: #b28b6f;
+    }
+
+    /* links container */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin: 1.8rem 0 1.6rem;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      background: #ffffff;
+      padding: 0.9rem 1.5rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      color: #3e2e1f;
+      font-weight: 500;
+      font-size: 1.05rem;
+      background: #fffbf5;
+      border: 1px solid #ebdbca;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .link-item i {
+      font-size: 1.4rem;
+      width: 2rem;
+      text-align: center;
+      color: #a77b55;
+      transition: color 0.2s;
+    }
+
+    .link-item span {
+      flex: 1;
+      text-align: left;
+    }
+
+    .link-item .fa-arrow-right {
+      font-size: 0.9rem;
+      color: #c8aa8a;
+      margin-left: auto;
+    }
+
+    .link-item:hover {
+      background: #ffffff;
+      border-color: #c6a587;
+      box-shadow: 0 10px 18px rgba(150, 100, 60, 0.12);
+      transform: translateY(-2px);
+      color: #2f2418;
+    }
+
+    .link-item:hover i {
+      color: #8b5e3c;
+    }
+
+    /* phone specific style (stands out slightly) */
+    .phone-link {
+      background: #f3ede5;
+      border-color: #d9bd9c;
+      font-weight: 600;
+    }
+
+    .phone-link i {
+      color: #7b5e42;
+    }
+
+    /* contact row for phone + whatsapp combined? actually we separate them nicely */
+    .divider-text {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0.3rem 0 0.7rem;
+      color: #b2977a;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .divider-text::before,
+    .divider-text::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #dac2a6, transparent);
+    }
+
+    .footer-note {
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      color: #b7a184;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      border-top: 1px dashed #e2cfb5;
+      padding-top: 1.2rem;
+    }
+
+    .footer-note i {
+      font-size: 0.7rem;
+      color: #c0a68b;
+    }
+
+    /* responsive fine tuning */
+    @media (max-width: 400px) {
+      .linktree-card {
+        padding: 1.8rem 1.2rem;
+      }
+      .link-item {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="linktree-card">
+    
+    <!-- Profile visual (using elegant icon, could replace with image) -->
+    <div class="profile-avatar">
+      <i class="fas fa-feather-alt"></i>
+      <!-- Alternative: <i class="fas fa-user"></i> -->
+    </div>
+
+    <h1>Eman Yahia</h1>
+    <div class="subtitle">
+      <i class="fas fa-map-pin"></i> Creative · Connect with me
+    </div>
+
+    <!-- Main links section -->
+    <div class="links">
+      
+      <!-- Phone contact (direct tel) -->
+      <a href="tel:+201099989379" class="link-item phone-link">
+        <i class="fas fa-phone-alt"></i>
+        <span>Call · +20 109 998 9379</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+
+      <!-- WhatsApp direct chat (using wa.me link) -->
+      <a href="https://wa.me/201099989379" target="_blank" rel="noopener noreferrer" class="link-item">
+        <i class="fab fa-whatsapp"></i>
+        <span>WhatsApp</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+
+      <!-- subtle separator for visual grouping -->
+      <div class="divider-text">social</div>
+
+      <!-- Facebook -->
+      <a href="https://web.facebook.com/eman.yahia.133477" target="_blank" rel="noopener noreferrer" class="link-item">
+        <i class="fab fa-facebook-f"></i>
+        <span>Facebook</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/emanyahiia/?hl=en" target="_blank" rel="noopener noreferrer" class="link-item">
+        <i class="fab fa-instagram"></i>
+        <span>Instagram</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@emanyahiaattia?_r=1&_t=ZS-97Wiz0ojSFA" target="_blank" rel="noopener noreferrer" class="link-item">
+        <i class="fab fa-tiktok"></i>
+        <span>TikTok</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+
+      <!-- YouTube channel -->
+      <a href="https://youtube.com/channel/UCxvP16NUItYcIL0nDigN1Ww" target="_blank" rel="noopener noreferrer" class="link-item">
+        <i class="fab fa-youtube"></i>
+        <span>YouTube</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- subtle footer with brand feeling -->
+    <div class="footer-note">
+      <i class="far fa-smile-wink"></i> 
+      <span>Let's create together</span>
+      <i class="far fa-smile-wink"></i>
+    </div>
+  </div>
+</body>
+</html>
